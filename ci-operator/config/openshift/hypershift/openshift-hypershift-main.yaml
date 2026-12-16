@@ -824,7 +824,7 @@ tests:
   as: e2e-aws-autonode-standalone-ko
   capabilities:
   - arm64
-  optional: true
+  pipeline_run_if_changed: ^hypershift-operator/karpenteroperator-overrides/overrides\.go$
   steps:
     cluster_profile: hypershift-aws
     env:
