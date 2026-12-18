@@ -47,6 +47,9 @@ resources:
   test-schema:
     requests:
       memory: 1Gi
+  test-ssa:
+    requests:
+      memory: 1Gi
   verify:
     limits:
       memory: 8Gi
@@ -138,6 +141,14 @@ tests:
     export GOCACHE=/tmp/go-cache
     export GOPROXY=https://proxy.golang.org
     make test-schema
+  container:
+    from: src
+  skip_if_only_changed: ^docs/|^\.github|\.md$|\.mdc$|^(?:.*/)?(?:\.gitignore|\.coderabbit\.yaml|OWNERS|OWNERS_ALIASES|PROJECT|LICENSE)$
+- as: test-ssa
+  commands: |
+    export GOCACHE=/tmp/go-cache
+    export GOPROXY=https://proxy.golang.org
+    make test-ssa
   container:
     from: src
   skip_if_only_changed: ^docs/|^\.github|\.md$|\.mdc$|^(?:.*/)?(?:\.gitignore|\.coderabbit\.yaml|OWNERS|OWNERS_ALIASES|PROJECT|LICENSE)$
